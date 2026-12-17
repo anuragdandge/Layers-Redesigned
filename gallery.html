@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Gallery | Layers — Chef-Driven Gourmet Deli in Baner, Pune</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            layers: {
+              dark: '#2D4029',
+              green: '#4D703A',
+              sage: '#627E51',
+              cream: '#ECE79A',
+              yellow: '#F7E733',
+              yellowHover: '#E5D522',
+              offwhite: '#FAF9F2'
+            }
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'hard': '4px 4px 0px #2D4029',
+            'hard-sm': '2px 2px 0px #2D4029',
+            'hard-yellow': '4px 4px 0px #F7E733',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F2;
+      color: #2D4029;
+      overflow-x: hidden;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Staggered Hero Entrance */
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-anim-1 { opacity: 0; animation: heroRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards; }
+    .hero-anim-2 { opacity: 0; animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards; }
+    .hero-anim-3 { opacity: 0; animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
+    .hero-anim-4 { opacity: 0; animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards; }
+
+    /* Scroll Reveals */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Infinite Marquee */
+    @keyframes marqueeLeft {
+      0% { transform: translate3d(0%, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .marquee-wrap {
+      overflow: hidden;
+      width: 100%;
+    }
+    .animate-marquee-left {
+      display: flex;
+      flex-wrap: nowrap;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeLeft 22s linear infinite;
+    }
+    .animate-marquee-left span {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .marquee-wrap:hover .animate-marquee-left {
+      animation-play-state: paused;
+    }
+
+    /* Tactile Cards & Buttons */
+    .gallery-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .gallery-card:hover {
+      transform: translate(-3px, -5px);
+      box-shadow: 7px 7px 0px #2D4029;
+    }
+    .gallery-card:active {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0px #2D4029;
+    }
+
+    .btn-tactile {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.2s ease;
+    }
+    .btn-tactile:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px #2D4029;
+    }
+    .btn-tactile:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px #2D4029;
+    }
+
+    /* Modal / Lightbox */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-content {
+      transform: scale(0.95) translateY(12px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-content {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Cursor Follower Tag (Desktop) */
+    #cursor-badge {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%) scale(0);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+      opacity: 0;
+    }
+    #cursor-badge.active {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-anim-1, .hero-anim-2, .hero-anim-3, .hero-anim-4, .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
+      /* Keep marquee gently running even if system reduced motion is enabled */
+      .animate-marquee-left { animation-duration: 38s !important; }
+    }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #ECE79A; }
+    ::-webkit-scrollbar-thumb { background: #4D703A; border-radius: 99px; border: 2px solid #ECE79A; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-layers-yellow selection:text-layers-dark">
+
+  <div class="grain-overlay"></div>
+
+  <!-- Interactive Desktop Cursor Badge -->
+  <div id="cursor-badge" class="hidden md:flex items-center justify-center bg-layers-yellow text-layers-dark font-display font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-full border-2 border-layers-dark shadow-hard-sm">
+    Zoom
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1.5 bg-layers-yellow z-[60] transition-all duration-100" style="width: 0%;"></div>
+
+  <!-- ================= STICKY HEADER ================= -->
+      <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-layers-cream/95 backdrop-blur-md border-b-2 border-layers-dark/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group"><div class="w-10 h-10 rounded-xl bg-layers-green flex items-center justify-center border-2 border-layers-dark shadow-hard-sm group-hover:rotate-6 transition-transform"><svg class="w-6 h-6 text-layers-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div class="leading-none"><span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-layers-dark block">LAYERS</span><span class="text-[10px] font-semibold uppercase tracking-widest text-layers-green block">Baner • Pune</span></div></a>
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Main navigation">
+        <a href="index.html" data-page="index.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Home</a>
+        <a href="about_us.html" data-page="about_us.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">About Us</a>
+        <a href="menus.html" data-page="menus.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Menus</a>
+        <a href="gallery.html" data-page="gallery.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Gallery</a>
+        <a href="order_online.html" data-page="order_online.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Order Online</a>
+        <a href="outdoor_catering.html" data-page="outdoor_catering.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Catering</a>
+        <a href="contact_us.html" data-page="contact_us.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3"><a href="order_online.html" class="btn-tactile hidden sm:inline-flex items-center gap-2 bg-layers-yellow text-layers-dark font-display font-bold text-sm px-5 py-2.5 rounded-full border-2 border-layers-dark shadow-hard-sm"><span>Order Online</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a><button id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden w-10 h-10 rounded-xl bg-layers-green text-layers-cream flex items-center justify-center border-2 border-layers-dark shadow-hard-sm"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+    </div>
+  </header>
+  <div id="mobile-drawer" class="fixed inset-0 z-[55] bg-layers-dark text-layers-cream flex flex-col justify-between p-6 transform translate-x-full transition-transform duration-300 ease-out md:hidden" aria-label="Mobile navigation">
+    <div class="flex items-center justify-between"><a href="index.html" class="font-display font-extrabold text-2xl text-layers-yellow">LAYERS</a><button id="mobile-close-btn" aria-label="Close menu" class="w-10 h-10 rounded-xl bg-layers-cream/10 text-layers-cream flex items-center justify-center border border-layers-cream/20"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button></div>
+    <nav class="flex flex-col gap-4 text-2xl sm:text-3xl font-display font-bold" aria-label="Mobile main navigation"><a href="index.html" data-page="index.html" class="site-mobile-link hover:text-layers-yellow transition">Home</a><a href="about_us.html" data-page="about_us.html" class="site-mobile-link hover:text-layers-yellow transition">About Us</a><a href="menus.html" data-page="menus.html" class="site-mobile-link hover:text-layers-yellow transition">Menus</a><a href="gallery.html" data-page="gallery.html" class="site-mobile-link hover:text-layers-yellow transition">Gallery</a><a href="order_online.html" data-page="order_online.html" class="site-mobile-link hover:text-layers-yellow transition">Order Online</a><a href="outdoor_catering.html" data-page="outdoor_catering.html" class="site-mobile-link hover:text-layers-yellow transition">Catering</a><a href="contact_us.html" data-page="contact_us.html" class="site-mobile-link hover:text-layers-yellow transition">Contact</a></nav>
+    <div class="space-y-3"><a href="order_online.html" class="block w-full py-4 rounded-2xl bg-layers-yellow text-layers-dark font-display font-extrabold text-lg border-2 border-layers-dark text-center">Order Online</a><p class="text-xs text-layers-cream/60 text-center">Open Daily • 8:00 AM – 11:00 PM • Baner, Pune</p></div>
+  </div>
+
+  <section id="top" class="relative pt-28 sm:pt-36 pb-16 sm:pb-20 bg-layers-dark text-white overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full border border-layers-cream/10 pointer-events-none parallax-ring" data-speed="0.06"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full border border-layers-yellow/10 pointer-events-none parallax-ring" data-speed="-0.05"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-5">
+      <div class="hero-anim-1 inline-flex items-center gap-2 bg-layers-yellow text-layers-dark px-4 py-1.5 rounded-full font-display font-bold text-xs uppercase tracking-widest border-2 border-layers-dark shadow-hard-sm">
+        Visual Journey
+      </div>
+
+      <h1 class="hero-anim-2 font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.02]">
+        The <span class="text-layers-cream">Gallery</span>
+      </h1>
+
+      <p class="hero-anim-3 text-layers-cream/85 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        A visual taste of what makes us unique — from carefully layered loaves and crisp salads to the warm, sunlit atmosphere of our Baner café.
+      </p>
+
+      <!-- Filter Pills -->
+      <div class="hero-anim-4 inline-flex flex-wrap justify-center items-center gap-2 bg-white p-1.5 rounded-2xl border-2 border-layers-dark shadow-hard mt-4">
+        <button data-filter="all" class="gal-filter px-5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition-all bg-layers-dark text-layers-yellow">
+          All Photos <span class="opacity-75 ml-1">14</span>
+        </button>
+        <button data-filter="products" class="gal-filter px-5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition-all text-layers-dark hover:bg-layers-cream/60">
+          Product Highlights <span class="opacity-60 ml-1">6</span>
+        </button>
+        <button data-filter="ambience" class="gal-filter px-5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm transition-all text-layers-dark hover:bg-layers-cream/60">
+          Space & Ambience <span class="opacity-60 ml-1">8</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INFINITE MARQUEE RIBBON ================= -->
+  <div class="marquee-wrap bg-layers-yellow border-y-2 border-layers-dark py-3 overflow-hidden select-none">
+    <div class="animate-marquee-left flex items-center gap-8 font-display font-extrabold text-xs sm:text-sm uppercase tracking-widest text-layers-dark">
+      <span>HANDCRAFTED IN BANER</span><span>•</span>
+      <span>GOURMET SUBS</span><span>•</span>
+      <span>ARTISAN COFFEE BAR</span><span>•</span>
+      <span>FRESH GARDEN SALADS</span><span>•</span>
+      <span>GOLDEN MOZZARELLA STICKS</span><span>•</span>
+      <span>OPEN KITCHEN VIBES</span><span>•</span>
+      <!-- Duplicate -->
+      <span>HANDCRAFTED IN BANER</span><span>•</span>
+      <span>GOURMET SUBS</span><span>•</span>
+      <span>ARTISAN COFFEE BAR</span><span>•</span>
+      <span>FRESH GARDEN SALADS</span><span>•</span>
+      <span>GOLDEN MOZZARELLA STICKS</span><span>•</span>
+      <span>OPEN KITCHEN VIBES</span><span>•</span>
+    </div>
+  </div>
+
+  <!-- ================= SECTION 1: OUR PRODUCT HIGHLIGHTS ================= -->
+  <section id="products" class="gallery-section py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="inline-flex items-center gap-2 text-xs font-display font-bold uppercase tracking-widest text-layers-green mb-2">
+            <span class="w-6 h-0.5 bg-layers-green inline-block"></span>
+            Handcrafted Bites
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-layers-dark tracking-tight">Our Product Highlights</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-layers-dark/65 max-w-xs">Click any photo to view it full-screen and explore the story behind the plate.</p>
+      </div>
+
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2: OUR SPACE & AMBIENCE ================= -->
+  <section id="ambience" class="gallery-section py-16 sm:py-24 bg-layers-cream border-t-2 border-layers-dark/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="inline-flex items-center gap-2 text-xs font-display font-bold uppercase tracking-widest text-layers-green mb-2">
+            <span class="w-6 h-0.5 bg-layers-green inline-block"></span>
+            The Atmosphere
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-layers-dark tracking-tight">Our Space & Ambience</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-layers-dark/70 max-w-xs">Warm light, open kitchen energy, and a cozy corner coffee bar built for slow mornings.</p>
+      </div>
+
+      <div id="ambience-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ORDER ONLINE & FOOTER (MUTED SAGE) ================= -->
+  <footer id="order-footer" class="bg-layers-sage text-white pt-20 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto pb-16 border-b border-white/20">
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight mb-3">
+          Order Layers <span class="text-layers-yellow">Online</span>
+        </h2>
+        <p class="text-white/85 text-base sm:text-lg mb-8">Get your favourite gourmet subs, salads, and coffee delivered warm to your door.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <button onclick="openOrderModal()" class="btn-tactile bg-layers-yellow text-layers-dark font-display font-extrabold px-8 py-3.5 rounded-full border-2 border-layers-dark shadow-hard min-w-[200px]">
+            Order on Swiggy
+          </button>
+          <button onclick="openOrderModal()" class="btn-tactile bg-layers-yellow text-layers-dark font-display font-extrabold px-8 py-3.5 rounded-full border-2 border-layers-dark shadow-hard min-w-[200px]">
+            Order on Zomato
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10 py-14 border-b border-white/20">
+        <div class="space-y-3">
+          <h3 class="font-display font-bold text-xl text-layers-yellow">Contact</h3>
+          <p class="text-white/90 text-sm sm:text-base leading-relaxed max-w-md">
+            Ground Floor, Synergia Line Building, Sr. No. 139, Pancard Club Rd, Near Datta Mandir Chowk, Baner, Pune, Maharashtra 411045
+          </p>
+          <p class="text-white/90 font-semibold">+91 98229 88088</p>
+          <p class="text-white/90">hello@layerspune.in</p>
+        </div>
+        <div class="space-y-3">
+          <h3 class="font-display font-bold text-xl text-layers-yellow">Follow Us</h3>
+          <p class="text-white/85 text-sm sm:text-base max-w-md">
+            Catch daily bakes, seasonal specials, and behind-the-scenes stories from our open kitchen.
+          </p>
+          <a href="index.html" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full text-sm font-semibold border border-white/20 transition">
+            @layerspune
+          </a>
+        </div>
+      </div>
+
+      <div class="py-12 text-center">
+        <span class="text-xs font-display font-bold uppercase tracking-widest text-layers-yellow">Explore the Family</span>
+        <h3 class="font-display font-extrabold text-2xl mt-1 mb-8">OUR OTHER BRANDS</h3>
+        <div class="grid sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
+          <a href="#" onclick="event.preventDefault(); showToast('Exploring Grove Pizzeria...');" class="gallery-card flex items-center gap-4 bg-white/10 hover:bg-white/15 p-4 rounded-2xl border border-white/20 text-left">
+            <div class="w-14 h-14 rounded-xl bg-layers-cream text-layers-dark font-display font-extrabold flex items-center justify-center shrink-0 border-2 border-layers-dark">GP</div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-white">Grove Pizzeria</h4>
+              <p class="text-xs text-white/75">Wood-fired artisan sourdough pizzas</p>
+            </div>
+          </a>
+          <a href="#" onclick="event.preventDefault(); showToast('Exploring Rihla Bake House...');" class="gallery-card flex items-center gap-4 bg-white/10 hover:bg-white/15 p-4 rounded-2xl border border-white/20 text-left">
+            <div class="w-14 h-14 rounded-xl bg-layers-dark text-layers-yellow font-display font-extrabold flex items-center justify-center shrink-0 border-2 border-layers-cream/30">RB</div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-white">Rihla Bake House</h4>
+              <p class="text-xs text-white/75">Handcrafted viennoiserie & breads</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="bg-layers-yellow text-layers-dark py-3.5 text-center text-xs font-bold tracking-wide border-t-2 border-layers-dark">
+    © 2026 Layers Deli Pune. All rights reserved. Crafted fresh in Baner.
+  </div>
+
+  <!-- ================= FULLSCREEN LIGHTBOX ================= -->
+  <div id="lightbox" class="modal-backdrop fixed inset-0 z-[75] bg-layers-dark/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="modal-content relative max-w-4xl w-full bg-white rounded-3xl border-2 border-layers-dark shadow-hard overflow-hidden" onclick="event.stopPropagation()">
+      <div class="relative aspect-[16/10] sm:aspect-[16/9] bg-layers-dark">
+        <img id="lb-img" src="" alt="" class="w-full h-full object-cover" />
+        <button onclick="closeLightbox()" aria-label="Close" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-white text-layers-dark font-bold border-2 border-layers-dark flex items-center justify-center hover:bg-layers-yellow transition">✕</button>
+        <button onclick="stepLightbox(-1)" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-layers-dark font-bold border-2 border-layers-dark flex items-center justify-center hover:bg-layers-yellow transition">‹</button>
+        <button onclick="stepLightbox(1)" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 text-layers-dark font-bold border-2 border-layers-dark flex items-center justify-center hover:bg-layers-yellow transition">›</button>
+      </div>
+      <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
+        <div>
+          <span id="lb-tag" class="inline-block bg-layers-green text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1"></span>
+          <h3 id="lb-title" class="font-display font-bold text-xl sm:text-2xl text-layers-dark"></h3>
+          <p id="lb-desc" class="text-xs sm:text-sm text-layers-dark/70"></p>
+        </div>
+        <button onclick="closeLightbox(); openOrderModal();" class="btn-tactile shrink-0 bg-layers-yellow text-layers-dark font-display font-bold text-sm px-6 py-2.5 rounded-full border-2 border-layers-dark shadow-hard-sm">
+          Order Online
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div id="order-modal" class="modal-backdrop fixed inset-0 z-[80] bg-layers-dark/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeOrderModal()">
+    <div class="modal-content bg-layers-cream text-layers-dark rounded-3xl border-2 border-layers-dark shadow-hard max-w-md w-full p-6 sm:p-8 text-center space-y-5" onclick="event.stopPropagation()">
+      <h3 class="font-display font-extrabold text-3xl">Order Layers</h3>
+      <p class="text-sm text-layers-dark/75">Fresh subs, coffee & breakfast delivered across Baner & Pune.</p>
+      <div class="space-y-3">
+        <button onclick="showToast('Redirecting to Swiggy storefront...')" class="btn-tactile w-full py-3.5 rounded-2xl bg-layers-yellow text-layers-dark font-display font-extrabold border-2 border-layers-dark shadow-hard-sm">Order on Swiggy</button>
+        <button onclick="showToast('Redirecting to Zomato storefront...')" class="btn-tactile w-full py-3.5 rounded-2xl bg-layers-green text-white font-display font-extrabold border-2 border-layers-dark shadow-hard-sm">Order on Zomato</button>
+      </div>
+      <button onclick="closeOrderModal()" class="text-xs font-bold uppercase tracking-wider text-layers-dark/60 hover:text-layers-dark">Maybe Later</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] bg-layers-dark text-layers-yellow px-6 py-3 rounded-full border-2 border-layers-yellow font-display font-bold text-sm shadow-hard opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+    Notification
+  </div>
+
+  <script>
+    // ======= GALLERY DATA =======
+    const productPhotos = [
+      { title: 'Gourmet Sub Sandwich', tag: 'Signature', desc: 'Toasted in-house bread stacked with herb fillings & melted cheese.', img: 'assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG' },
+      { title: 'Crispy Mozzarella Sticks', tag: 'Appetizer', desc: 'Golden-fried hand-breaded mozzarella with house spicy marinara.', img: 'assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG' },
+      { title: 'Loaded Masala Pasta', tag: 'Bestseller', desc: 'Slow-simmered spiced tomato sauce tossed with herbs & parmesan.', img: 'assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG' },
+      { title: 'Fresh Garden Salad', tag: 'Healthy', desc: 'Crisp seasonal greens, charred sweet corn, nuts & citrus dressing.', img: 'assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG' },
+      { title: 'Golden Fish & Chips', tag: 'Classic', desc: 'Flaky beer-battered fillet paired with hand-cut salted fries.', img: 'assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG' },
+      { title: 'Herb-Crusted Pesto Bites', tag: 'Chef Special', desc: 'Crispy tender bites glazed in aromatic fresh basil pesto.', img: 'assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG' }
+    ];
+
+    const ambiencePhotos = [
+      { title: 'Layers Neon Wall', tag: 'Interior', desc: 'Our signature green wall welcoming guests into Baner.', img: 'assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG' },
+      { title: 'Sunlit Dining Corner', tag: 'Ambience', desc: 'Natural daylight and calm timber accents.', img: 'assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG' },
+      { title: 'Open Kitchen Glow', tag: 'Craft', desc: 'Watch every sub and plate built fresh to order.', img: 'assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG' },
+      { title: 'Gallery Photo Wall', tag: 'Details', desc: 'Black & white memories celebrating our craft.', img: 'assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG' },
+      { title: 'Cozy Booth Seating', tag: 'Space', desc: 'Designed for long lunches and easy conversations.', img: 'assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG' },
+      { title: 'The Espresso Bar', tag: 'Coffee', desc: 'Where small-batch shots meet silky microfoam.', img: 'assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG' },
+      { title: 'Indoor Greenery', tag: 'Vibe', desc: 'Lush plants bringing calm energy to every table.', img: 'assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG' },
+      { title: 'Warm Evening Nook', tag: 'Ambience', desc: 'Soft lights for unhurried dinners with friends.', img: 'assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG' }
+    ];
+
+    const allPhotos = [...productPhotos, ...ambiencePhotos];
+    let currentLbIndex = 0;
+
+    // ======= RENDER GRIDS =======
+    const productsGrid = document.getElementById('products-grid');
+    productsGrid.innerHTML = productPhotos.map((p, idx) => `
+      <figure onclick="openLightbox(${idx})" data-cursor="Zoom"
+              class="gallery-card group cursor-pointer bg-white rounded-3xl overflow-hidden border-2 border-layers-dark shadow-hard-sm">
+        <div class="aspect-[4/3] overflow-hidden bg-layers-cream/40 relative">
+          <img src="${p.img}" alt="${p.title}" loading="lazy"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <span class="absolute top-3 left-3 bg-layers-yellow text-layers-dark text-[10px] font-display font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border border-layers-dark">${p.tag}</span>
+        </div>
+        <figcaption class="p-4 flex items-center justify-between gap-2">
+          <h3 class="font-display font-bold text-base text-layers-dark">${p.title}</h3>
+          <span class="text-xs font-bold text-layers-green">View →</span>
+        </figcaption>
+      </figure>
+    `).join('');
+
+    const ambienceGrid = document.getElementById('ambience-grid');
+    ambienceGrid.innerHTML = ambiencePhotos.map((p, idx) => `
+      <figure onclick="openLightbox(${productPhotos.length + idx})" data-cursor="Zoom"
+              class="gallery-card group cursor-pointer bg-white rounded-2xl overflow-hidden border-2 border-layers-dark shadow-hard-sm">
+        <div class="aspect-square overflow-hidden bg-layers-dark/10 relative">
+          <img src="${p.img}" alt="${p.title}" loading="lazy"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-layers-dark/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+            <span class="text-white font-display font-bold text-sm">${p.title}</span>
+          </div>
+        </div>
+      </figure>
+    `).join('');
+
+    // ======= CATEGORY FILTER =======
+    document.querySelectorAll('.gal-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.gal-filter').forEach(b => {
+          b.classList.remove('bg-layers-dark', 'text-layers-yellow');
+          b.classList.add('text-layers-dark');
+        });
+        btn.classList.add('bg-layers-dark', 'text-layers-yellow');
+        btn.classList.remove('text-layers-dark');
+
+        const filter = btn.dataset.filter;
+        const prodSec = document.getElementById('products');
+        const ambSec = document.getElementById('ambience');
+        prodSec.style.display = (filter === 'all' || filter === 'products') ? 'block' : 'none';
+        ambSec.style.display = (filter === 'all' || filter === 'ambience') ? 'block' : 'none';
+      });
+    });
+
+    // ======= LIGHTBOX =======
+    function openLightbox(idx) {
+      currentLbIndex = idx;
+      updateLightbox();
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    function stepLightbox(dir) {
+      currentLbIndex = (currentLbIndex + dir + allPhotos.length) % allPhotos.length;
+      updateLightbox();
+    }
+    function updateLightbox() {
+      const p = allPhotos[currentLbIndex];
+      document.getElementById('lb-img').src = p.img;
+      document.getElementById('lb-tag').textContent = p.tag;
+      document.getElementById('lb-title').textContent = p.title;
+      document.getElementById('lb-desc').textContent = p.desc;
+    }
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+    });
+
+    // ======= HELPERS =======
+    function openOrderModal() { document.getElementById('order-modal').classList.add('open'); }
+    function closeOrderModal() { document.getElementById('order-modal').classList.remove('open'); }
+
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    function toggleMobileDrawer() { const open = mobileDrawer.classList.contains('translate-x-full'); mobileDrawer.classList.toggle('translate-x-full', !open); document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', String(open)); }
+    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileDrawer);
+    document.getElementById('mobile-close-btn').addEventListener('click', () => { if (!mobileDrawer.classList.contains('translate-x-full')) toggleMobileDrawer(); });
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Scroll Progress + Light Parallax
+    window.addEventListener('scroll', () => {
+      const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      document.getElementById('scroll-progress').style.width = `${scrolled}%`;
+      document.querySelectorAll('.parallax-ring').forEach(ring => {
+        const speed = parseFloat(ring.dataset.speed || 0.05);
+        ring.style.transform = `translateY(${window.scrollY * speed}px)`;
+      });
+    });
+
+    // Desktop Cursor Badge
+    const cursorBadge = document.getElementById('cursor-badge');
+    document.addEventListener('mousemove', (e) => {
+      cursorBadge.style.left = `${e.clientX}px`;
+      cursorBadge.style.top = `${e.clientY}px`;
+    });
+    document.querySelectorAll('[data-cursor]').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursorBadge.textContent = el.dataset.cursor;
+        cursorBadge.classList.add('active');
+      });
+      el.addEventListener('mouseleave', () => cursorBadge.classList.remove('active'));
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2800);
+    }
+</script>
+
+  <script>
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.site-nav-link, .site-mobile-link').forEach(link => { if (link.dataset.page === currentPage) { link.setAttribute('aria-current', 'page'); link.classList.add('text-layers-green', 'bg-layers-dark/5', 'font-bold'); link.classList.remove('font-semibold'); } });
+  </script>
+</body>
+</html>

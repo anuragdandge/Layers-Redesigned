@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Menus | Layers — Chef-Driven Gourmet Deli in Baner, Pune</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            layers: {
+              dark: '#2D4029',
+              green: '#4D703A',
+              sage: '#627E51',
+              cream: '#ECE79A',
+              yellow: '#F7E733',
+              yellowHover: '#E5D522',
+              offwhite: '#FAF9F2'
+            }
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'hard': '4px 4px 0px #2D4029',
+            'hard-sm': '2px 2px 0px #2D4029',
+            'hard-yellow': '4px 4px 0px #F7E733',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F2;
+      color: #2D4029;
+      overflow-x: hidden;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Tactile Cards & Buttons */
+    .deli-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    .deli-card:hover {
+      transform: translate(-3px, -5px);
+      box-shadow: 7px 7px 0px #2D4029;
+    }
+
+    .btn-tactile {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.2s ease;
+    }
+    .btn-tactile:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px #2D4029;
+    }
+    .btn-tactile:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px #2D4029;
+    }
+
+    /* Tab Panel Entrance Animation */
+    .tab-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .tab-panel.active {
+      display: block;
+      animation: panelIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-content {
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-content {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #ECE79A; }
+    ::-webkit-scrollbar-thumb { background: #4D703A; border-radius: 99px; border: 2px solid #ECE79A; }
+
+    /* Hide scrollbar on mobile filter strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-layers-yellow selection:text-layers-dark">
+
+  <div class="grain-overlay"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1.5 bg-layers-yellow z-[60] transition-all duration-100" style="width: 0%;"></div>
+
+  <!-- ================= STICKY HEADER ================= -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-layers-cream/95 backdrop-blur-md border-b-2 border-layers-dark/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group"><div class="w-10 h-10 rounded-xl bg-layers-green flex items-center justify-center border-2 border-layers-dark shadow-hard-sm group-hover:rotate-6 transition-transform"><svg class="w-6 h-6 text-layers-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div class="leading-none"><span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-layers-dark block">LAYERS</span><span class="text-[10px] font-semibold uppercase tracking-widest text-layers-green block">Baner • Pune</span></div></a>
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Main navigation">
+        <a href="index.html" data-page="index.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Home</a>
+        <a href="about_us.html" data-page="about_us.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">About Us</a>
+        <a href="menus.html" data-page="menus.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Menus</a>
+        <a href="gallery.html" data-page="gallery.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Gallery</a>
+        <a href="order_online.html" data-page="order_online.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Order Online</a>
+        <a href="outdoor_catering.html" data-page="outdoor_catering.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Catering</a>
+        <a href="contact_us.html" data-page="contact_us.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3"><a href="order_online.html" class="btn-tactile hidden sm:inline-flex items-center gap-2 bg-layers-yellow text-layers-dark font-display font-bold text-sm px-5 py-2.5 rounded-full border-2 border-layers-dark shadow-hard-sm"><span>Order Online</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a><button id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden w-10 h-10 rounded-xl bg-layers-green text-layers-cream flex items-center justify-center border-2 border-layers-dark shadow-hard-sm"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+    </div>
+  </header>
+  <div id="mobile-drawer" class="fixed inset-0 z-[55] bg-layers-dark text-layers-cream flex flex-col justify-between p-6 transform translate-x-full transition-transform duration-300 ease-out md:hidden" aria-label="Mobile navigation">
+    <div class="flex items-center justify-between"><a href="index.html" class="font-display font-extrabold text-2xl text-layers-yellow">LAYERS</a><button id="mobile-close-btn" aria-label="Close menu" class="w-10 h-10 rounded-xl bg-layers-cream/10 text-layers-cream flex items-center justify-center border border-layers-cream/20"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button></div>
+    <nav class="flex flex-col gap-4 text-2xl sm:text-3xl font-display font-bold" aria-label="Mobile main navigation"><a href="index.html" data-page="index.html" class="site-mobile-link hover:text-layers-yellow transition">Home</a><a href="about_us.html" data-page="about_us.html" class="site-mobile-link hover:text-layers-yellow transition">About Us</a><a href="menus.html" data-page="menus.html" class="site-mobile-link hover:text-layers-yellow transition">Menus</a><a href="gallery.html" data-page="gallery.html" class="site-mobile-link hover:text-layers-yellow transition">Gallery</a><a href="order_online.html" data-page="order_online.html" class="site-mobile-link hover:text-layers-yellow transition">Order Online</a><a href="outdoor_catering.html" data-page="outdoor_catering.html" class="site-mobile-link hover:text-layers-yellow transition">Catering</a><a href="contact_us.html" data-page="contact_us.html" class="site-mobile-link hover:text-layers-yellow transition">Contact</a></nav>
+    <div class="space-y-3"><a href="order_online.html" class="block w-full py-4 rounded-2xl bg-layers-yellow text-layers-dark font-display font-extrabold text-lg border-2 border-layers-dark text-center">Order Online</a><p class="text-xs text-layers-cream/60 text-center">Open Daily • 8:00 AM – 11:00 PM • Baner, Pune</p></div>
+  </div>
+
+  <section id="top" class="relative pt-28 sm:pt-36 pb-14 bg-layers-dark text-white overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full border border-layers-cream/10 pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-layers-green/30 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-5">
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight leading-tight">
+        Our <span class="text-layers-cream">Menus</span>
+      </h1>
+      <p class="text-layers-cream/80 text-sm sm:text-base max-w-xl mx-auto">
+        Freshly baked sourdough, gourmet stacked subs, seasonal specials, and the stories straight out of our open kitchen.
+      </p>
+
+      <!-- 3 Primary Tabs: Full Menu | Chef's Special | Kitchen Stories -->
+      <div class="inline-flex flex-wrap justify-center items-center gap-1.5 bg-white p-1.5 rounded-2xl border-2 border-layers-dark shadow-hard mt-4">
+        <button data-tab="full-menu" class="main-tab-btn px-5 sm:px-7 py-2.5 rounded-xl font-display font-bold text-sm transition-all bg-layers-dark text-layers-yellow">
+          Full Menu
+        </button>
+        <button data-tab="chefs-special" class="main-tab-btn px-5 sm:px-7 py-2.5 rounded-xl font-display font-bold text-sm transition-all text-layers-dark hover:bg-layers-cream/60">
+          Chef's Special
+        </button>
+        <button data-tab="kitchen-stories" class="main-tab-btn px-5 sm:px-7 py-2.5 rounded-xl font-display font-bold text-sm transition-all text-layers-dark hover:bg-layers-cream/60">
+          Kitchen Stories
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 1: FULL MENU ================= -->
+  <section id="panel-full-menu" class="tab-panel active min-h-[60vh]">
+    <!-- Yellow Category Filter Ribbon (matches screenshot) -->
+    <div class="bg-layers-cream border-y-2 border-layers-dark/15 sticky top-16 sm:top-20 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <!-- Category Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full sm:w-auto pb-1 sm:pb-0">
+          <button data-cat="all" class="cat-pill shrink-0 px-4 py-1.5 rounded-full font-display font-bold text-xs border-2 border-layers-dark bg-layers-dark text-layers-yellow transition">All</button>
+          <button data-cat="subs" class="cat-pill shrink-0 px-4 py-1.5 rounded-full font-display font-bold text-xs border-2 border-layers-dark bg-white text-layers-dark hover:bg-layers-yellow transition">Subs</button>
+          <button data-cat="salads" class="cat-pill shrink-0 px-4 py-1.5 rounded-full font-display font-bold text-xs border-2 border-layers-dark bg-white text-layers-dark hover:bg-layers-yellow transition">Salads</button>
+          <button data-cat="breakfast" class="cat-pill shrink-0 px-4 py-1.5 rounded-full font-display font-bold text-xs border-2 border-layers-dark bg-white text-layers-dark hover:bg-layers-yellow transition">Breakfast</button>
+          <button data-cat="sides" class="cat-pill shrink-0 px-4 py-1.5 rounded-full font-display font-bold text-xs border-2 border-layers-dark bg-white text-layers-dark hover:bg-layers-yellow transition">Sides</button>
+          <button data-cat="coffee" class="cat-pill shrink-0 px-4 py-1.5 rounded-full font-display font-bold text-xs border-2 border-layers-dark bg-white text-layers-dark hover:bg-layers-yellow transition">Coffee</button>
+          <button data-cat="desserts" class="cat-pill shrink-0 px-4 py-1.5 rounded-full font-display font-bold text-xs border-2 border-layers-dark bg-white text-layers-dark hover:bg-layers-yellow transition">Desserts</button>
+        </div>
+
+        <!-- Live Search -->
+        <div class="relative w-full sm:w-64">
+          <input id="menu-search" type="text" placeholder="Search dishes..." class="w-full pl-9 pr-4 py-1.5 rounded-full bg-white border-2 border-layers-dark text-xs font-medium focus:outline-none focus:ring-2 focus:ring-layers-green" />
+          <svg class="w-4 h-4 text-layers-dark/50 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Items List -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div id="full-menu-list" class="grid gap-4">
+        <!-- Populated by JS -->
+      </div>
+      <div id="empty-search" class="hidden text-center py-12">
+        <p class="font-display font-bold text-xl text-layers-dark">No dishes match your search.</p>
+        <button onclick="resetMenuSearch()" class="mt-3 text-sm font-bold text-layers-green underline">Clear filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: CHEF'S SPECIAL ================= -->
+  <section id="panel-chefs-special" class="tab-panel bg-layers-cream py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <!-- Featured Badge -->
+      <div class="text-center">
+        <span class="inline-block bg-layers-yellow text-layers-dark font-display font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full border-2 border-layers-dark shadow-hard-sm">
+          Seasonal Special
+        </span>
+      </div>
+
+      <!-- Hero Special Card: Truffle Mushroom Sandwich -->
+      <div class="deli-card bg-white rounded-3xl overflow-hidden border-2 border-layers-dark shadow-hard grid md:grid-cols-2">
+        <div class="bg-layers-green flex items-center justify-center relative min-h-[280px] overflow-hidden">
+          <img src="assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG"
+               alt="Truffle Mushroom Sandwich"
+               class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+          <span class="absolute top-4 left-4 bg-layers-yellow text-layers-dark text-xs font-display font-bold px-3 py-1 rounded-full border-2 border-layers-dark shadow-hard-sm">
+            ₹380
+          </span>
+        </div>
+        <div class="p-8 sm:p-10 flex flex-col justify-center space-y-4">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-layers-dark leading-tight">
+            Truffle Mushroom Sandwich
+          </h2>
+          <p class="text-sm sm:text-base text-layers-dark/75 leading-relaxed">
+            Slow-sautéed wild cremini & shiitake mushrooms tossed in roasted garlic thyme butter, layered over melted aged cheddar and finished with house-whipped truffle aioli inside toasted herb sourdough.
+          </p>
+          <p class="text-xs font-bold text-layers-green uppercase tracking-wider">
+            Limited Time • Available Dine-In & Delivery
+          </p>
+          <div class="pt-2">
+            <button onclick="openOrderModal()" class="btn-tactile bg-layers-dark text-layers-yellow font-display font-bold px-6 py-3 rounded-full border-2 border-layers-dark shadow-hard-sm">
+              Order This Special
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- More Specials This Season -->
+      <div class="space-y-8">
+        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-center text-layers-dark">
+          More Specials This Season
+        </h3>
+
+        <div class="grid gap-6 max-w-3xl mx-auto">
+          <!-- Special 2 -->
+          <div class="deli-card bg-white rounded-2xl overflow-hidden border-2 border-layers-dark shadow-hard-sm grid sm:grid-cols-12">
+            <div class="sm:col-span-4 bg-layers-green min-h-[160px] overflow-hidden">
+              <img src="assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG"
+                   alt="Herb Roasted Chicken Sub"
+                   class="w-full h-full object-cover" />
+            </div>
+            <div class="sm:col-span-8 p-6 flex flex-col justify-center space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-display font-bold text-xl text-layers-dark">Herb-Roasted Chicken Sub</h4>
+                <span class="font-display font-extrabold text-layers-green">₹360</span>
+              </div>
+              <p class="text-sm text-layers-dark/70 leading-relaxed">
+                Juicy rosemary-roasted chicken breast, caramelized onions, crisp baby spinach & garlic herb spread.
+              </p>
+              <div class="pt-1">
+                <button onclick="openOrderModal()" class="text-xs font-display font-bold uppercase tracking-wider text-layers-dark border-b-2 border-layers-yellow hover:text-layers-green transition">
+                  Try it now →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Special 3 -->
+          <div class="deli-card bg-white rounded-2xl overflow-hidden border-2 border-layers-dark shadow-hard-sm grid sm:grid-cols-12">
+            <div class="sm:col-span-4 bg-layers-green min-h-[160px] overflow-hidden">
+              <img src="assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG"
+                   alt="Chef's Harvest Garden Bowl"
+                   class="w-full h-full object-cover" />
+            </div>
+            <div class="sm:col-span-8 p-6 flex flex-col justify-center space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-display font-bold text-xl text-layers-dark">Chef's Harvest Garden Bowl</h4>
+                <span class="font-display font-extrabold text-layers-green">₹310</span>
+              </div>
+              <p class="text-sm text-layers-dark/70 leading-relaxed">
+                Charred sweet corn, heirloom cherry tomatoes, roasted pumpkin seeds, feta & bright citrus honey dressing.
+              </p>
+              <div class="pt-1">
+                <button onclick="openOrderModal()" class="text-xs font-display font-bold uppercase tracking-wider text-layers-dark border-b-2 border-layers-yellow hover:text-layers-green transition">
+                  Try it now →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: KITCHEN STORIES ================= -->
+  <section id="panel-kitchen-stories" class="tab-panel bg-white py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-7" id="stories-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ORDER ONLINE & FOOTER (MUTED SAGE) ================= -->
+  <footer id="order-footer" class="bg-layers-sage text-white pt-20 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto pb-16 border-b border-white/20">
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight mb-3">
+          Order Layers <span class="text-layers-yellow">Online</span>
+        </h2>
+        <p class="text-white/85 text-base sm:text-lg mb-8">Get your favourite gourmet subs, salads, and coffee delivered warm to your door.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <button onclick="openOrderModal()" class="btn-tactile bg-layers-yellow text-layers-dark font-display font-extrabold px-8 py-3.5 rounded-full border-2 border-layers-dark shadow-hard min-w-[200px]">
+            Order on Swiggy
+          </button>
+          <button onclick="openOrderModal()" class="btn-tactile bg-layers-yellow text-layers-dark font-display font-extrabold px-8 py-3.5 rounded-full border-2 border-layers-dark shadow-hard min-w-[200px]">
+            Order on Zomato
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10 py-14 border-b border-white/20">
+        <div class="space-y-3">
+          <h3 class="font-display font-bold text-xl text-layers-yellow">Contact</h3>
+          <p class="text-white/90 text-sm sm:text-base leading-relaxed max-w-md">
+            Ground Floor, Synergia Line Building, Sr. No. 139, Pancard Club Rd, Near Datta Mandir Chowk, Baner, Pune, Maharashtra 411045
+          </p>
+          <p class="text-white/90 font-semibold">+91 98229 88088</p>
+          <p class="text-white/90">hello@layerspune.in</p>
+        </div>
+        <div class="space-y-3">
+          <h3 class="font-display font-bold text-xl text-layers-yellow">Follow Us</h3>
+          <p class="text-white/85 text-sm sm:text-base max-w-md">
+            Catch daily bakes, seasonal specials, and behind-the-scenes stories from our open kitchen.
+          </p>
+          <a href="index.html" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full text-sm font-semibold border border-white/20 transition">
+            @layerspune
+          </a>
+        </div>
+      </div>
+
+      <div class="py-12 text-center">
+        <span class="text-xs font-display font-bold uppercase tracking-widest text-layers-yellow">Explore the Family</span>
+        <h3 class="font-display font-extrabold text-2xl mt-1 mb-8">OUR OTHER BRANDS</h3>
+        <div class="grid sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
+          <a href="#" onclick="event.preventDefault(); showToast('Exploring Grove Pizzeria...');" class="deli-card flex items-center gap-4 bg-white/10 hover:bg-white/15 p-4 rounded-2xl border border-white/20 text-left">
+            <div class="w-14 h-14 rounded-xl bg-layers-cream text-layers-dark font-display font-extrabold flex items-center justify-center shrink-0 border-2 border-layers-dark">GP</div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-white">Grove Pizzeria</h4>
+              <p class="text-xs text-white/75">Wood-fired artisan sourdough pizzas</p>
+            </div>
+          </a>
+          <a href="#" onclick="event.preventDefault(); showToast('Exploring Rihla Bake House...');" class="deli-card flex items-center gap-4 bg-white/10 hover:bg-white/15 p-4 rounded-2xl border border-white/20 text-left">
+            <div class="w-14 h-14 rounded-xl bg-layers-dark text-layers-yellow font-display font-extrabold flex items-center justify-center shrink-0 border-2 border-layers-cream/30">RB</div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-white">Rihla Bake House</h4>
+              <p class="text-xs text-white/75">Handcrafted viennoiserie & breads</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="bg-layers-yellow text-layers-dark py-3.5 text-center text-xs font-bold tracking-wide border-t-2 border-layers-dark">
+    © 2026 Layers Deli Pune. All rights reserved. Crafted fresh in Baner.
+  </div>
+
+  <!-- Story Reader Modal -->
+  <div id="story-modal" class="modal-backdrop fixed inset-0 z-[70] bg-layers-dark/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeStoryModal()">
+    <div class="modal-content bg-white text-layers-dark rounded-3xl border-2 border-layers-dark shadow-hard max-w-lg w-full overflow-hidden" onclick="event.stopPropagation()">
+      <div class="h-2 bg-layers-yellow w-full"></div>
+      <div class="p-6 sm:p-8 space-y-4">
+        <div class="flex items-center justify-between">
+          <span id="story-modal-tag" class="bg-layers-green text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full"></span>
+          <button onclick="closeStoryModal()" class="w-8 h-8 rounded-full bg-layers-cream text-layers-dark font-bold border-2 border-layers-dark flex items-center justify-center">✕</button>
+        </div>
+        <h3 id="story-modal-title" class="font-display font-extrabold text-2xl sm:text-3xl leading-tight"></h3>
+        <p id="story-modal-date" class="text-xs font-semibold text-layers-dark/50"></p>
+        <p id="story-modal-body" class="text-sm sm:text-base text-layers-dark/80 leading-relaxed"></p>
+        <div class="pt-3 flex justify-end">
+          <button onclick="closeStoryModal()" class="btn-tactile bg-layers-dark text-layers-yellow font-display font-bold text-sm px-6 py-2.5 rounded-full border-2 border-layers-dark">Done Reading</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div id="order-modal" class="modal-backdrop fixed inset-0 z-[70] bg-layers-dark/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeOrderModal()">
+    <div class="modal-content bg-layers-cream text-layers-dark rounded-3xl border-2 border-layers-dark shadow-hard max-w-md w-full p-6 sm:p-8 text-center space-y-5" onclick="event.stopPropagation()">
+      <h3 class="font-display font-extrabold text-3xl">Order Layers</h3>
+      <p class="text-sm text-layers-dark/75">Fresh subs, coffee & breakfast delivered across Baner & Pune.</p>
+      <div class="space-y-3">
+        <button onclick="showToast('Redirecting to Swiggy storefront...')" class="btn-tactile w-full py-3.5 rounded-2xl bg-layers-yellow text-layers-dark font-display font-extrabold border-2 border-layers-dark shadow-hard-sm">Order on Swiggy</button>
+        <button onclick="showToast('Redirecting to Zomato storefront...')" class="btn-tactile w-full py-3.5 rounded-2xl bg-layers-green text-white font-display font-extrabold border-2 border-layers-dark shadow-hard-sm">Order on Zomato</button>
+      </div>
+      <button onclick="closeOrderModal()" class="text-xs font-bold uppercase tracking-wider text-layers-dark/60 hover:text-layers-dark">Maybe Later</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] bg-layers-dark text-layers-yellow px-6 py-3 rounded-full border-2 border-layers-yellow font-display font-bold text-sm shadow-hard opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+    Notification
+  </div>
+
+  <script>
+    // ======= DATA =======
+    const fullMenuData = [
+      { name: 'Chipotle Chicken Fries', cat: 'sides', price: '₹240', tag: 'Spicy', desc: 'Crispy golden fries loaded with chipotle-spiced pulled chicken, cheddar drizzle & jalapeños.' },
+      { name: 'Classic Salted Fries', cat: 'sides', price: '₹160', tag: 'Veg', desc: 'Hand-cut crispy golden fries tossed in flaky sea salt, served with house garlic dip.' },
+      { name: 'Chilled Hibiscus Tea', cat: 'coffee', price: '₹180', tag: 'Veg', desc: 'Refreshing house-brewed hibiscus infusion with a squeeze of fresh lime & hint of mint.' },
+      { name: 'Smoked Chicken Sub', cat: 'subs', price: '₹360', tag: 'Bestseller', desc: 'Pulled smoked chicken, cheddar melt, caramelized onions & garlic herb aioli on toasted sub bread.' },
+      { name: 'Truffle Mushroom Melt', cat: 'subs', price: '₹320', tag: 'Veg', desc: 'Sautéed wild mushrooms, aged mozzarella, thyme butter & truffle drizzle.' },
+      { name: 'Peri-Peri Paneer Sub', cat: 'subs', price: '₹310', tag: 'Veg', desc: 'Char-grilled cottage cheese, crunchy slaw, pickled jalapeños & chipotle mayo.' },
+      { name: 'Fresh Garden Salad', cat: 'salads', price: '₹290', tag: 'Veg', desc: 'Crisp seasonal greens, charred sweet corn, cherry tomatoes, toasted nuts & citrus vinaigrette.' },
+      { name: 'Avocado Sourdough Toast', cat: 'breakfast', price: '₹330', tag: 'Veg', desc: 'Smashed avocado, chili flakes, microgreens & toasted sesame on house sourdough.' },
+      { name: 'Brioche French Toast', cat: 'breakfast', price: '₹280', tag: 'Sweet', desc: 'Thick-cut vanilla bean brioche, whipped mascarpone & warm maple drizzle.' },
+      { name: 'Iced Vietnamese Coffee', cat: 'coffee', price: '₹210', tag: 'Cold', desc: 'Bold double-shot espresso poured over chilled condensed milk & ice.' },
+      { name: 'Dark Chocolate Tiramisu', cat: 'desserts', price: '₹270', tag: 'Veg', desc: 'Espresso-soaked sponge layered with whipped mascarpone & dusted cocoa.' }
+    ];
+
+    const kitchenStories = [
+      {
+        title: 'The Art of Sourdough: Why We Bake Our Bread Fresh',
+        tag: 'Recipe',
+        date: '5 min read • Baking Craft',
+        excerpt: 'From 24-hour cold fermentation to the morning oven crackle — discover what gives our sub loaves their signature airy chew.',
+        fullBody: 'Great sandwiches start long before the first filling touches the bread. At Layers, our dough rests slowly for 24 hours so natural flavours deepen and the crust bakes up blistered and crisp while staying pillowy soft inside. Every morning at 6:30 AM, our ovens hum to life so your lunch sub is literally hours out of the oven.'
+      },
+      {
+        title: 'Morning Rituals: How to Brew the Perfect Cup at Layers',
+        tag: 'Coffee',
+        date: '4 min read • Beverage Bar',
+        excerpt: 'Dialing in our house espresso blend, water temperature, and silky microfoam for a balanced cup every single morning.',
+        fullBody: 'We treat our coffee bar with the same curiosity as our kitchen. Each morning our baristas weigh every dose, calibrate grind size to Pune’s humidity, and pull shots that highlight chocolate and toasted hazelnut notes—whether you prefer a bold flat white or a refreshing Iced Vietnamese Coffee.'
+      },
+      {
+        title: 'Seasonal Eating: Why We Switch Our Menu Every Season',
+        tag: 'Sourcing',
+        date: '3 min read • Local Farms',
+        excerpt: 'Working directly with growers around Maharashtra to bring peak-season greens, herbs, and tomatoes to your plate.',
+        fullBody: 'When tomatoes taste like sunshine and greens snap fresh off the stem, you don’t need complicated sauces to make them shine. That is why our Chef’s Special board rotates with the seasons—supporting local farmers while keeping every visit to Layers exciting and new.'
+      }
+    ];
+
+    // ======= PRIMARY 3-TAB SWITCHER =======
+    function switchMainTab(tabId) {
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('bg-layers-dark', isActive);
+        btn.classList.toggle('text-layers-yellow', isActive);
+        btn.classList.toggle('text-layers-dark', !isActive);
+      });
+
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      const target = document.getElementById(`panel-${tabId}`);
+      if (target) target.classList.add('active');
+    }
+
+    document.querySelectorAll('.main-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchMainTab(btn.dataset.tab));
+    });
+
+    // ======= FULL MENU RENDER + FILTER + SEARCH =======
+    let activeCat = 'all';
+    const menuListEl = document.getElementById('full-menu-list');
+    const emptySearchEl = document.getElementById('empty-search');
+    const searchInput = document.getElementById('menu-search');
+
+    function renderFullMenu() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = fullMenuData.filter(item => {
+        const matchCat = activeCat === 'all' || item.cat === activeCat;
+        const matchQuery = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        menuListEl.innerHTML = '';
+        emptySearchEl.classList.remove('hidden');
+        return;
+      }
+      emptySearchEl.classList.add('hidden');
+
+      menuListEl.innerHTML = filtered.map(item => `
+        <div class="deli-card bg-white rounded-2xl p-5 sm:p-6 border-2 border-layers-dark shadow-hard-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center flex-wrap gap-2">
+              <h3 class="font-display font-bold text-lg sm:text-xl text-layers-dark">${item.name}</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-layers-green text-white">${item.tag}</span>
+            </div>
+            <p class="text-sm text-layers-dark/70 leading-relaxed max-w-2xl">${item.desc}</p>
+          </div>
+          <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+            <span class="font-display font-extrabold text-xl text-layers-green">${item.price}</span>
+            <button onclick="openOrderModal()" class="text-xs font-display font-bold uppercase tracking-wider px-4 py-1.5 rounded-full bg-layers-cream text-layers-dark border border-layers-dark hover:bg-layers-yellow transition">Order +</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.cat-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.cat-pill').forEach(p => {
+          p.classList.remove('bg-layers-dark', 'text-layers-yellow');
+          p.classList.add('bg-white', 'text-layers-dark');
+        });
+        pill.classList.remove('bg-white', 'text-layers-dark');
+        pill.classList.add('bg-layers-dark', 'text-layers-yellow');
+        activeCat = pill.dataset.cat;
+        renderFullMenu();
+      });
+    });
+
+    searchInput.addEventListener('input', renderFullMenu);
+    function resetMenuSearch() {
+      searchInput.value = '';
+      activeCat = 'all';
+      document.querySelector('.cat-pill[data-cat="all"]').click();
+    }
+    renderFullMenu();
+
+    // ======= KITCHEN STORIES RENDER =======
+    const storiesGrid = document.getElementById('stories-grid');
+    storiesGrid.innerHTML = kitchenStories.map((story, idx) => `
+      <article onclick="openStoryModal(${idx})" class="deli-card bg-white rounded-3xl overflow-hidden border-2 border-layers-dark shadow-hard flex flex-col cursor-pointer group">
+        <div class="h-44 bg-layers-green flex items-center justify-center p-6 text-center relative overflow-hidden">
+          <span class="font-display font-extrabold text-3xl text-layers-cream/90 group-hover:scale-105 transition-transform">${story.tag}</span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-layers-green text-white text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">${story.tag}</span>
+              <span class="text-xs text-layers-dark/50 font-medium">${story.date}</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-layers-dark leading-snug">${story.title}</h3>
+            <p class="text-sm text-layers-dark/70 leading-relaxed">${story.excerpt}</p>
+          </div>
+          <span class="text-xs font-display font-bold uppercase tracking-wider text-layers-dark group-hover:text-layers-green transition">Read Story →</span>
+        </div>
+      </article>
+    `).join('');
+
+    // ======= MODALS & HELPERS =======
+    function openStoryModal(idx) {
+      const s = kitchenStories[idx];
+      document.getElementById('story-modal-tag').textContent = s.tag;
+      document.getElementById('story-modal-title').textContent = s.title;
+      document.getElementById('story-modal-date').textContent = s.date;
+      document.getElementById('story-modal-body').textContent = s.fullBody;
+      document.getElementById('story-modal').classList.add('open');
+    }
+    function closeStoryModal() { document.getElementById('story-modal').classList.remove('open'); }
+    function openOrderModal() { document.getElementById('order-modal').classList.add('open'); }
+    function closeOrderModal() { document.getElementById('order-modal').classList.remove('open'); }
+
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    function toggleMobileDrawer() { const open = mobileDrawer.classList.contains('translate-x-full'); mobileDrawer.classList.toggle('translate-x-full', !open); document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', String(open)); }
+    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileDrawer);
+    document.getElementById('mobile-close-btn').addEventListener('click', () => { if (!mobileDrawer.classList.contains('translate-x-full')) toggleMobileDrawer(); });
+
+    window.addEventListener('scroll', () => {
+      const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      document.getElementById('scroll-progress').style.width = `${scrolled}%`;
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2800);
+    }
+</script>
+
+  <script>
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.site-nav-link, .site-mobile-link').forEach(link => { if (link.dataset.page === currentPage) { link.setAttribute('aria-current', 'page'); link.classList.add('text-layers-green', 'bg-layers-dark/5', 'font-bold'); link.classList.remove('font-semibold'); } });
+  </script>
+</body>
+</html>

@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | The Story of Layers — Baner, Pune</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            layers: {
+              dark: '#2D4029',
+              green: '#4D703A',
+              sage: '#627E51',
+              cream: '#ECE79A',
+              yellow: '#F7E733',
+              yellowHover: '#E5D522',
+              offwhite: '#FAF9F2'
+            }
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'hard': '4px 4px 0px #2D4029',
+            'hard-sm': '2px 2px 0px #2D4029',
+            'hard-yellow': '4px 4px 0px #F7E733',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F2;
+      color: #2D4029;
+      overflow-x: hidden;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* Tactile Card & Button Hover */
+    .deli-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .deli-card:hover {
+      transform: translate(-3px, -5px);
+      box-shadow: 7px 7px 0px #2D4029;
+    }
+
+    .btn-tactile {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.2s ease;
+    }
+    .btn-tactile:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px #2D4029;
+    }
+    .btn-tactile:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px #2D4029;
+    }
+
+    /* Floating accent bob */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+    .float-badge { animation: floatSlow 5s ease-in-out infinite; }
+
+    /* Modal Transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-content {
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-content {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Cursor Follower Tag */
+    #cursor-badge {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%) scale(0);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      opacity: 0;
+    }
+    #cursor-badge.active {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #ECE79A; }
+    ::-webkit-scrollbar-thumb { background: #4D703A; border-radius: 99px; border: 2px solid #ECE79A; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-layers-yellow selection:text-layers-dark">
+
+  <div class="grain-overlay"></div>
+
+  <!-- Floating Desktop Cursor Badge -->
+  <div id="cursor-badge" class="hidden md:flex items-center justify-center bg-layers-yellow text-layers-dark font-display font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-full border-2 border-layers-dark shadow-hard-sm">
+    Explore
+  </div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-1.5 bg-layers-yellow z-[60] transition-all duration-100" style="width: 0%;"></div>
+
+  <!-- ================= STICKY HEADER ================= -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-layers-cream/95 backdrop-blur-md border-b-2 border-layers-dark/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 group"><div class="w-10 h-10 rounded-xl bg-layers-green flex items-center justify-center border-2 border-layers-dark shadow-hard-sm group-hover:rotate-6 transition-transform"><svg class="w-6 h-6 text-layers-yellow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div class="leading-none"><span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-layers-dark block">LAYERS</span><span class="text-[10px] font-semibold uppercase tracking-widest text-layers-green block">Baner • Pune</span></div></a>
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Main navigation">
+        <a href="index.html" data-page="index.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Home</a>
+        <a href="about_us.html" data-page="about_us.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">About Us</a>
+        <a href="menus.html" data-page="menus.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Menus</a>
+        <a href="gallery.html" data-page="gallery.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Gallery</a>
+        <a href="order_online.html" data-page="order_online.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Order Online</a>
+        <a href="outdoor_catering.html" data-page="outdoor_catering.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Catering</a>
+        <a href="contact_us.html" data-page="contact_us.html" class="site-nav-link px-3 py-2 text-sm font-semibold text-layers-dark hover:text-layers-green rounded-lg hover:bg-layers-dark/5 transition">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3"><a href="order_online.html" class="btn-tactile hidden sm:inline-flex items-center gap-2 bg-layers-yellow text-layers-dark font-display font-bold text-sm px-5 py-2.5 rounded-full border-2 border-layers-dark shadow-hard-sm"><span>Order Online</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a><button id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" class="md:hidden w-10 h-10 rounded-xl bg-layers-green text-layers-cream flex items-center justify-center border-2 border-layers-dark shadow-hard-sm"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+    </div>
+  </header>
+  <div id="mobile-drawer" class="fixed inset-0 z-[55] bg-layers-dark text-layers-cream flex flex-col justify-between p-6 transform translate-x-full transition-transform duration-300 ease-out md:hidden" aria-label="Mobile navigation">
+    <div class="flex items-center justify-between"><a href="index.html" class="font-display font-extrabold text-2xl text-layers-yellow">LAYERS</a><button id="mobile-close-btn" aria-label="Close menu" class="w-10 h-10 rounded-xl bg-layers-cream/10 text-layers-cream flex items-center justify-center border border-layers-cream/20"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button></div>
+    <nav class="flex flex-col gap-4 text-2xl sm:text-3xl font-display font-bold" aria-label="Mobile main navigation"><a href="index.html" data-page="index.html" class="site-mobile-link hover:text-layers-yellow transition">Home</a><a href="about_us.html" data-page="about_us.html" class="site-mobile-link hover:text-layers-yellow transition">About Us</a><a href="menus.html" data-page="menus.html" class="site-mobile-link hover:text-layers-yellow transition">Menus</a><a href="gallery.html" data-page="gallery.html" class="site-mobile-link hover:text-layers-yellow transition">Gallery</a><a href="order_online.html" data-page="order_online.html" class="site-mobile-link hover:text-layers-yellow transition">Order Online</a><a href="outdoor_catering.html" data-page="outdoor_catering.html" class="site-mobile-link hover:text-layers-yellow transition">Catering</a><a href="contact_us.html" data-page="contact_us.html" class="site-mobile-link hover:text-layers-yellow transition">Contact</a></nav>
+    <div class="space-y-3"><a href="order_online.html" class="block w-full py-4 rounded-2xl bg-layers-yellow text-layers-dark font-display font-extrabold text-lg border-2 border-layers-dark text-center">Order Online</a><p class="text-xs text-layers-cream/60 text-center">Open Daily • 8:00 AM – 11:00 PM • Baner, Pune</p></div>
+  </div>
+
+  <section class="relative pt-28 sm:pt-36 pb-20 sm:pb-24 bg-layers-dark text-white overflow-hidden">
+    <!-- Subtle concentric decorative rings echoing the screenshot -->
+    <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full border border-layers-cream/10 pointer-events-none"></div>
+    <div class="absolute -bottom-32 -right-24 w-96 h-96 rounded-full border border-layers-yellow/10 pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-layers-green/25 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10 space-y-5">
+      <div class="inline-flex items-center gap-2 bg-layers-yellow text-layers-dark px-4 py-1.5 rounded-full font-display font-bold text-xs uppercase tracking-widest border-2 border-layers-dark shadow-hard-sm">
+        Our Story
+      </div>
+
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.02]">
+        The Story of <span class="text-layers-cream">Layers</span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-layers-cream/85 max-w-2xl mx-auto leading-relaxed">
+        Built on layers of flavour, technique, and passion — we're a chef-driven deli bringing craft to every plate in Baner, Pune.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= OUR STORY + INTERACTIVE LAYERS STACK ================= -->
+  <section id="story" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        
+        <!-- Left Column: Heading & Cafe Photo -->
+        <div class="lg:col-span-5 reveal space-y-6">
+          <div>
+            <span class="inline-flex items-center gap-2 text-xs font-display font-bold uppercase tracking-widest text-layers-green mb-2">
+              <span class="w-6 h-0.5 bg-layers-green inline-block"></span>
+              Est. 2024
+            </span>
+            <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-layers-dark tracking-tight">Our Story</h2>
+          </div>
+
+          <div class="relative group cursor-pointer" data-cursor="Layers Baner">
+            <div class="rounded-3xl overflow-hidden border-2 border-layers-dark shadow-hard bg-layers-cream/40">
+              <img src="assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG"
+                   alt="Layers Gourmet Deli interior in Baner"
+                   class="w-full h-[320px] sm:h-[380px] object-cover group-hover:scale-105 transition-transform duration-700" />
+            </div>
+            <div class="float-badge absolute -bottom-4 -right-3 bg-layers-yellow text-layers-dark font-display font-bold text-xs px-4 py-2 rounded-2xl border-2 border-layers-dark shadow-hard-sm">
+              Open Kitchen • Baner
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Editorial Copy + Interactive Metric + Layer Explorer -->
+        <div class="lg:col-span-7 reveal reveal-delay-1 space-y-6">
+          <p class="font-display font-bold text-2xl sm:text-3xl text-layers-dark leading-snug">
+            Layers was born from a simple idea: that every great dish is built in layers. Layers of flavour, texture, care, and attention to detail.
+          </p>
+
+          <p class="text-layers-dark/75 text-base leading-relaxed">
+            From the first crumb of our freshly baked bread to the last sip of our curated coffee, we obsess over every element that comes together on your plate. We wanted to create a neighbourhood space where honest cooking meets warm, unfussy hospitality.
+          </p>
+
+          <p class="text-layers-dark/75 text-base leading-relaxed">
+            Today, Layers is a buzzing corner deli in Baner where morning coffee rituals, unhurried lunches, and evening catch-ups all feel right at home.
+          </p>
+
+          <!-- Animated Stat Counter -->
+          <div class="flex items-center gap-6 py-4 border-y-2 border-layers-dark/10">
+            <div>
+              <span class="block font-display font-extrabold text-4xl sm:text-5xl text-layers-green" id="stat-counter" data-target="30">0</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-layers-dark/60">Handcrafted Menu Items</span>
+            </div>
+            <div class="h-12 w-px bg-layers-dark/15"></div>
+            <div>
+              <span class="block font-display font-extrabold text-4xl sm:text-5xl text-layers-green">100%</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-layers-dark/60">Baked Fresh Daily</span>
+            </div>
+          </div>
+
+          <!-- Interactive "Peel Back the Layers" Explorer -->
+          <div class="bg-layers-offwhite rounded-2xl p-5 border-2 border-layers-dark shadow-hard-sm space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="text-xs font-display font-bold uppercase tracking-widest text-layers-dark/70">How We Build Every Bite</span>
+              <span class="text-[11px] font-semibold text-layers-green">Click a layer →</span>
+            </div>
+            <div class="flex flex-wrap gap-2" id="layer-tabs">
+              <button data-layer="bread" class="layer-tab px-4 py-2 rounded-full font-display font-bold text-xs border-2 border-layers-dark bg-layers-dark text-layers-yellow shadow-hard-sm transition">01. The Bread</button>
+              <button data-layer="spread" class="layer-tab px-4 py-2 rounded-full font-display font-bold text-xs border-2 border-layers-dark bg-white text-layers-dark hover:bg-layers-cream transition">02. House Spreads</button>
+              <button data-layer="craft" class="layer-tab px-4 py-2 rounded-full font-display font-bold text-xs border-2 border-layers-dark bg-white text-layers-dark hover:bg-layers-cream transition">03. Chef Fillings</button>
+              <button data-layer="finish" class="layer-tab px-4 py-2 rounded-full font-display font-bold text-xs border-2 border-layers-dark bg-white text-layers-dark hover:bg-layers-cream transition">04. The Crunch</button>
+            </div>
+            <p id="layer-detail" class="text-sm text-layers-dark/80 leading-relaxed min-h-[44px]">
+              Our artisan sub loaves and sourdough are proofed slowly and baked fresh every morning for that golden crust and soft, airy interior.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MEET THE TEAM BEHIND (WARM CREAM) ================= -->
+  <section id="founder" class="bg-layers-cream text-layers-dark py-20 sm:py-28 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Photo: Coffee & Bar -->
+        <div class="lg:col-span-5 reveal relative">
+          <div class="rounded-3xl overflow-hidden border-2 border-layers-dark shadow-hard bg-white p-2 group cursor-pointer" data-cursor="Coffee Bar">
+            <img src="assets/layers_ambience/kitchen_reception_plant_wall_mounted_quote.JPG"
+                 alt="Layers Coffee & Beverage Bar"
+                 class="w-full h-[380px] sm:h-[460px] object-cover rounded-2xl group-hover:scale-105 transition-transform duration-700" />
+          </div>
+          <!-- Decorative Accent Square echoing screenshot -->
+          <div class="hidden sm:block absolute -bottom-5 -right-5 w-14 h-14 bg-layers-yellow rounded-xl border-2 border-layers-dark shadow-hard-sm"></div>
+        </div>
+
+        <!-- Right Copy: Founder Bio & Quote Card -->
+        <div class="lg:col-span-7 reveal reveal-delay-1 space-y-6">
+          <div>
+            <span class="inline-flex items-center gap-2 text-xs font-display font-bold uppercase tracking-widest text-layers-green mb-2">
+              <span class="w-6 h-0.5 bg-layers-green inline-block"></span>
+              Meet The Team Behind
+            </span>
+            <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-layers-dark tracking-tight">Atharva Thorat</h2>
+            <p class="text-sm font-bold text-layers-green uppercase tracking-wider mt-1">Chef, Co-Founder & Host</p>
+          </div>
+
+          <p class="text-layers-dark/80 text-base leading-relaxed">
+            With years of hands-on kitchen craft and a deep love for comforting deli food, Atharva brings an obsessive eye for detail to every menu item at Layers. From perfecting bread hydration to balancing house-made dressings, his mission is simple: food that feels thoughtful, generous, and memorable.
+          </p>
+
+          <!-- Tactile Quote Card -->
+          <div class="deli-card bg-white rounded-3xl p-6 sm:p-8 border-2 border-layers-dark shadow-hard relative">
+            <div class="w-10 h-10 rounded-xl bg-layers-green text-layers-yellow font-display font-extrabold text-2xl flex items-center justify-center border-2 border-layers-dark mb-4">
+              “
+            </div>
+            <p class="text-layers-dark/85 text-sm sm:text-base leading-relaxed italic mb-4">
+              At The Layers, we believe good food doesn't need to be complicated — it just needs to be made honestly, with great ingredients and real warmth. Every sandwich we stack and every cup we pour is our way of sharing that feeling with Baner.
+            </p>
+            <p class="text-layers-dark/75 text-sm leading-relaxed">
+              This is our space to slow down, enjoy good company, and celebrate the simple joy of a really great meal.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHAT WE STAND FOR (4 VALUE CARDS) ================= -->
+  <section id="values" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block text-xs font-display font-bold uppercase tracking-widest text-layers-green mb-2">Our Values</span>
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-layers-dark tracking-tight">What We Stand For</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Value 1 -->
+        <div class="reveal reveal-delay-1 deli-card bg-layers-cream p-6 rounded-3xl border-2 border-layers-dark shadow-hard text-center space-y-3">
+          <div class="w-14 h-14 mx-auto rounded-full bg-layers-yellow flex items-center justify-center border-2 border-layers-dark shadow-hard-sm">
+            <svg class="w-6 h-6 text-layers-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-layers-dark">Driven by Chef</h3>
+          <p class="text-xs sm:text-sm text-layers-dark/75">Every recipe is tested, refined, and crafted with intention.</p>
+        </div>
+
+        <!-- Value 2 -->
+        <div class="reveal reveal-delay-2 deli-card bg-layers-cream p-6 rounded-3xl border-2 border-layers-dark shadow-hard text-center space-y-3">
+          <div class="w-14 h-14 mx-auto rounded-full bg-layers-yellow flex items-center justify-center border-2 border-layers-dark shadow-hard-sm">
+            <svg class="w-6 h-6 text-layers-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-layers-dark">Fresh & Local</h3>
+          <p class="text-xs sm:text-sm text-layers-dark/75">Crisp seasonal produce sourced from trusted local partners.</p>
+        </div>
+
+        <!-- Value 3 -->
+        <div class="reveal reveal-delay-2 deli-card bg-layers-cream p-6 rounded-3xl border-2 border-layers-dark shadow-hard text-center space-y-3">
+          <div class="w-14 h-14 mx-auto rounded-full bg-layers-yellow flex items-center justify-center border-2 border-layers-dark shadow-hard-sm">
+            <svg class="w-6 h-6 text-layers-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-layers-dark">Comfort & Craft</h3>
+          <p class="text-xs sm:text-sm text-layers-dark/75">Familiar deli flavours elevated with thoughtful technique.</p>
+        </div>
+
+        <!-- Value 4 -->
+        <div class="reveal reveal-delay-3 deli-card bg-layers-cream p-6 rounded-3xl border-2 border-layers-dark shadow-hard text-center space-y-3">
+          <div class="w-14 h-14 mx-auto rounded-full bg-layers-yellow flex items-center justify-center border-2 border-layers-dark shadow-hard-sm">
+            <svg class="w-6 h-6 text-layers-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-layers-dark">Consistent Quality</h3>
+          <p class="text-xs sm:text-sm text-layers-dark/75">The same warm, reliable excellence on every single visit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VISIT US IN BANER (DARK GREEN BAND) ================= -->
+  <section id="visit" class="bg-layers-dark text-white py-20 sm:py-24 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6 reveal">
+      <h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight">
+        Visit Us in <span class="text-layers-yellow">Baner</span>
+      </h2>
+      <p class="text-layers-cream/85 text-base sm:text-lg max-w-xl mx-auto">
+        Drop in for your morning coffee, a quick gourmet sub, or a relaxed evening catch-up. We'd love to host you.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-6 text-sm font-semibold text-layers-cream py-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-layers-yellow"></span>
+          <span>8:00 AM – 11:00 PM Daily</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-layers-yellow"></span>
+          <span>Pancard Club Rd, Baner, Pune</span>
+        </div>
+      </div>
+
+      <div>
+        <button onclick="showToast('Opening Google Maps directions to Layers, Baner...')" class="btn-tactile bg-layers-yellow text-layers-dark font-display font-extrabold px-8 py-3.5 rounded-full border-2 border-layers-dark shadow-hard">
+          Get Directions
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ORDER ONLINE & FOOTER (MUTED SAGE) ================= -->
+  <footer class="bg-layers-sage text-white pt-20 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto pb-16 border-b border-white/20 reveal">
+        <h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight mb-3">
+          Order Layers <span class="text-layers-yellow">Online</span>
+        </h2>
+        <p class="text-white/85 text-base sm:text-lg mb-8">Get your favourite gourmet subs, salads, and coffee delivered warm to your door.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <button onclick="openOrderModal()" class="btn-tactile bg-layers-yellow text-layers-dark font-display font-extrabold px-8 py-3.5 rounded-full border-2 border-layers-dark shadow-hard min-w-[200px]">
+            Order on Swiggy
+          </button>
+          <button onclick="openOrderModal()" class="btn-tactile bg-layers-yellow text-layers-dark font-display font-extrabold px-8 py-3.5 rounded-full border-2 border-layers-dark shadow-hard min-w-[200px]">
+            Order on Zomato
+          </button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10 py-14 border-b border-white/20">
+        <div class="space-y-3">
+          <h3 class="font-display font-bold text-xl text-layers-yellow">Contact</h3>
+          <p class="text-white/90 text-sm sm:text-base leading-relaxed max-w-md">
+            Ground Floor, Synergia Line Building, Sr. No. 139, Pancard Club Rd, Near Datta Mandir Chowk, Baner, Pune, Maharashtra 411045
+          </p>
+          <p class="text-white/90 font-semibold">+91 98229 88088</p>
+          <p class="text-white/90">hello@layerspune.in</p>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-display font-bold text-xl text-layers-yellow">Follow Us</h3>
+          <p class="text-white/85 text-sm sm:text-base max-w-md">
+            Catch daily bakes, seasonal specials, and behind-the-scenes stories from our open kitchen.
+          </p>
+          <a href="index.html" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full text-sm font-semibold border border-white/20 transition">
+            @layerspune
+          </a>
+        </div>
+      </div>
+
+      <div class="py-12 text-center">
+        <span class="text-xs font-display font-bold uppercase tracking-widest text-layers-yellow">Explore the Family</span>
+        <h3 class="font-display font-extrabold text-2xl mt-1 mb-8">OUR OTHER BRANDS</h3>
+
+        <div class="grid sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
+          <a href="#" onclick="event.preventDefault(); showToast('Exploring Grove Pizzeria...');" class="deli-card flex items-center gap-4 bg-white/10 hover:bg-white/15 p-4 rounded-2xl border border-white/20 text-left">
+            <div class="w-14 h-14 rounded-xl bg-layers-cream text-layers-dark font-display font-extrabold flex items-center justify-center shrink-0 border-2 border-layers-dark">
+              GP
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-white">Grove Pizzeria</h4>
+              <p class="text-xs text-white/75">Wood-fired artisan sourdough pizzas</p>
+            </div>
+          </a>
+          <a href="#" onclick="event.preventDefault(); showToast('Exploring Rihla Bake House...');" class="deli-card flex items-center gap-4 bg-white/10 hover:bg-white/15 p-4 rounded-2xl border border-white/20 text-left">
+            <div class="w-14 h-14 rounded-xl bg-layers-dark text-layers-yellow font-display font-extrabold flex items-center justify-center shrink-0 border-2 border-layers-cream/30">
+              RB
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-lg text-white">Rihla Bake House</h4>
+              <p class="text-xs text-white/75">Handcrafted viennoiserie & breads</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <div class="bg-layers-yellow text-layers-dark py-3.5 text-center text-xs font-bold tracking-wide border-t-2 border-layers-dark">
+    © 2026 Layers Deli Pune. All rights reserved. Crafted fresh in Baner.
+  </div>
+
+  <!-- Order Modal -->
+  <div id="order-modal" class="modal-backdrop fixed inset-0 z-[70] bg-layers-dark/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeOrderModal()">
+    <div class="modal-content bg-layers-cream text-layers-dark rounded-3xl border-2 border-layers-dark shadow-hard max-w-md w-full p-6 sm:p-8 text-center space-y-5" onclick="event.stopPropagation()">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-layers-green text-layers-yellow flex items-center justify-center border-2 border-layers-dark shadow-hard-sm">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-display font-extrabold text-3xl">Order Layers</h3>
+        <p class="text-sm text-layers-dark/75 mt-1">Fresh subs, coffee & breakfast delivered across Baner & Pune.</p>
+      </div>
+      <div class="space-y-3">
+        <button onclick="showToast('Redirecting to Swiggy storefront...')" class="btn-tactile w-full py-3.5 rounded-2xl bg-layers-yellow text-layers-dark font-display font-extrabold border-2 border-layers-dark shadow-hard-sm">
+          Order on Swiggy
+        </button>
+        <button onclick="showToast('Redirecting to Zomato storefront...')" class="btn-tactile w-full py-3.5 rounded-2xl bg-layers-green text-white font-display font-extrabold border-2 border-layers-dark shadow-hard-sm">
+          Order on Zomato
+        </button>
+      </div>
+      <button onclick="closeOrderModal()" class="text-xs font-bold uppercase tracking-wider text-layers-dark/60 hover:text-layers-dark">Maybe Later</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] bg-layers-dark text-layers-yellow px-6 py-3 rounded-full border-2 border-layers-yellow font-display font-bold text-sm shadow-hard opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+    Notification
+  </div>
+
+  <script>
+    // Interactive Layer Explorer copy
+    const layerDetails = {
+      bread: "Our artisan sub loaves and sourdough are proofed slowly and baked fresh every morning for that golden crust and soft, airy interior.",
+      spread: "House-whipped garlic herb aioli, chipotle mayo, and bright basil pesto made in small batches with zero shortcuts.",
+      craft: "Slow-roasted proteins, marinated mushrooms, char-grilled paneer, and cheeses melted to gooey perfection right in our open kitchen.",
+      finish: "Crisp seasonal greens, house-pickled onions, and toasted seeds that bring crunch and balance to every single bite."
+    };
+
+    document.querySelectorAll('.layer-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.layer-tab').forEach(b => {
+          b.classList.remove('bg-layers-dark', 'text-layers-yellow', 'shadow-hard-sm');
+          b.classList.add('bg-white', 'text-layers-dark');
+        });
+        btn.classList.remove('bg-white', 'text-layers-dark');
+        btn.classList.add('bg-layers-dark', 'text-layers-yellow', 'shadow-hard-sm');
+        document.getElementById('layer-detail').textContent = layerDetails[btn.dataset.layer];
+      });
+    });
+
+    // Animated Counter for 30+
+    const counterEl = document.getElementById('stat-counter');
+    let counterStarted = false;
+    function startCounter() {
+      if (counterStarted) return;
+      counterStarted = true;
+      const target = parseInt(counterEl.dataset.target, 10);
+      let current = 0;
+      const step = Math.ceil(target / 30);
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          counterEl.textContent = target + '+';
+          clearInterval(timer);
+        } else {
+          counterEl.textContent = current;
+        }
+      }, 35);
+    }
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          if (entry.target.contains(counterEl)) startCounter();
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      document.getElementById('scroll-progress').style.width = `${scrolled}%`;
+    });
+
+    // Cursor Badge
+    const cursorBadge = document.getElementById('cursor-badge');
+    document.addEventListener('mousemove', (e) => {
+      cursorBadge.style.left = `${e.clientX}px`;
+      cursorBadge.style.top = `${e.clientY}px`;
+    });
+    document.querySelectorAll('[data-cursor]').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursorBadge.textContent = el.dataset.cursor;
+        cursorBadge.classList.add('active');
+      });
+      el.addEventListener('mouseleave', () => cursorBadge.classList.remove('active'));
+    });
+
+    // Mobile Drawer
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    function toggleMobileDrawer() { const open = mobileDrawer.classList.contains('translate-x-full'); mobileDrawer.classList.toggle('translate-x-full', !open); document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', String(open)); }
+    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileDrawer);
+    document.getElementById('mobile-close-btn').addEventListener('click', () => { if (!mobileDrawer.classList.contains('translate-x-full')) toggleMobileDrawer(); });
+
+    // Order Modal
+    const orderModal = document.getElementById('order-modal');
+    function openOrderModal() { orderModal.classList.add('open'); }
+    function closeOrderModal() { orderModal.classList.remove('open'); }
+
+    // Toast Helper
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2800);
+    }
+  </script>
+
+  <script>
+    const currentPage = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.site-nav-link, .site-mobile-link').forEach(link => { if (link.dataset.page === currentPage) { link.setAttribute('aria-current', 'page'); link.classList.add('text-layers-green', 'bg-layers-dark/5', 'font-bold'); link.classList.remove('font-semibold'); } });
+  </script>
+</body>
+</html>
